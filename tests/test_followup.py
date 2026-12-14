@@ -5,7 +5,7 @@ from experiments.audit import trial
 
 class FollowUpTests(unittest.TestCase):
     def test_same_results_as_original(self):
-        for seed in (0, 1, 2, 42):
+        for seed in range(500):
             original = trial(seed, True)[:3]
             for row in original:
                 checked = followup.sample(75, 15, {51, 56, 61, 66, 71}, seed, row['method'])
