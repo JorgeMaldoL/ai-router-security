@@ -1,0 +1,6 @@
+method,sessions,hits,accepted,fp_clean,mean_delay,median_us
+fixed,100,500,2000,0,0,0.193
+random,342,497,2003,0,7.98,0.183
+adaptive,342,421,2079,0,7.98,0.177
+full,500,2500,0,0,0,115.224
+combined,500,2500,0,0,0,115.75

@@ -1,0 +1,27 @@
+fixed: 100/500 sessions, 500/2500 responses
+random: 342/500 sessions, 497/2500 responses
+95% Wilson interval for random session rate (%): (64.2, 72.32)
+adaptive: 342/500 sessions, 421/2500 responses
+full: 500/500 sessions, 2500/2500 responses
+combined: 500/500 sessions, 2500/2500 responses
+Random ahead: 96; tied: 376; adaptive ahead: 28
+Follow-up: 81000 schedule evaluations
+75 single fixed: 300/1500 sessions, 300/1500 responses
+75 single random: 286/1500 sessions, 286/1500 responses
+75 single adaptive: 286/1500 sessions, 286/1500 responses
+75 spaced fixed: 300/1500 sessions, 1500/7500 responses
+75 spaced random: 1026/1500 sessions, 1475/7500 responses
+75 spaced adaptive: 1026/1500 sessions, 1255/7500 responses
+75 grouped fixed: 1500/1500 sessions, 1500/7500 responses
+75 grouped random: 1012/1500 sessions, 1461/7500 responses
+75 grouped adaptive: 1012/1500 sessions, 3298/7500 responses
+150 single fixed: 150/1500 sessions, 150/1500 responses
+150 single random: 149/1500 sessions, 149/1500 responses
+150 single adaptive: 149/1500 sessions, 149/1500 responses
+150 spaced fixed: 300/1500 sessions, 750/7500 responses
+150 spaced random: 622/1500 sessions, 748/7500 responses
+150 spaced adaptive: 622/1500 sessions, 1276/7500 responses
+150 grouped fixed: 750/1500 sessions, 750/7500 responses
+150 grouped random: 609/1500 sessions, 723/7500 responses
+150 grouped adaptive: 609/1500 sessions, 1914/7500 responses
+Formatting: 75 identical field pairs; 75 original and 0 compact copies verified.

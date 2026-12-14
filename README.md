@@ -1,42 +1,40 @@
 # AI Router Security
 
-CSCI 412 milestone 1 simulates a Python client, an API router, and a model
-provider. The provider produces predictable JSON containing a request ID and a
-synthetic answer. The router forwards the first 50 responses byte for byte.
-Starting at request 51, it replaces the answer on every fifth request
-(51, 56, 61, and so on). A new router starts its count at zero. Set
-`simulate_fault=False` when constructing a router to run a clean control.
+CSCI 412: Network Security and Forensics
 
-## Run the baseline
+I wanted to see what would happen if the first 50 answers were correct and the client received a different answer later on. The project runs in Python. It uses sample answers, not a real AI service.
 
-From the project directory, run these commands with Python 3.9 or later.
-The simulation runs in memory and uses the Python standard library.
+- [Report (PDF)](submission/Report.pdf) and [Word copy](submission/Report.docx)
+- [Text-only presentation](submission/Slides.pptx) and [PDF copy](submission/Slides.pdf)
+- [Progress report](PROGRESS.md)
+- [Results](results/analysis.txt)
 
-```sh
-python3 -m experiments.run_baseline
-python3 -m unittest discover -s tests -v
+## What I found
+
+Checking 15 out of 75 answers at random caught at least one problem in 342 of 500 affected sessions. That sounds better than it was. Those checks only caught 497 of the 2,500 individual changes.
+
+I also tried using the checks I had left right after the first alert. That caught 421 changes in the first round. In the second round, when five changes were together, the same rule caught 3,298 of 7,500 changes compared with 1,461 for random checks. Neither method could give an earlier first alert than the other because both used the same checks up to that point.
+
+## How to run it
+
+I used Python 3.14.9. From this folder, preferably in a virtual environment:
+
+```text
+python -m pip install -r requirements.txt
+python -m experiments.run_baseline
+python -m experiments.audit
+python -m experiments.followup
+python -m experiments.analyze
+python -m unittest discover -s tests -v
 ```
 
-The baseline writes 75 rows to `results/baseline.csv`, replacing the previous
-baseline on each run. Each row records the request ID, provider answer, client
-answer, and a `modified` flag (1 for a changed response, 0 otherwise).
-The experiment gets this ground truth by comparing the client response with
-the deterministic provider response. The client itself only decodes the
-router's JSON. The expected run has five modified responses.
+The saved CSVs are included. If you just want to check the results, run the analysis and tests. Running the experiments again replaces the CSVs. Run them in a copy if you want to keep the original timings. Do not use Python's `-O` flag because it turns off assertions used in the analysis.
 
-## Files
+## What the files do
 
-| File | Purpose |
-| --- | --- |
-| `src/__init__.py` | Marks the simulation modules as a Python package. |
-| `src/provider.py` | Generates the original synthetic JSON. |
-| `src/router.py` | Tracks requests and applies the scheduled answer change. |
-| `src/client.py` | Requests a response and decodes its JSON. |
-| `experiments/run_baseline.py` | Runs the simulation and writes the CSV. |
-| `results/baseline.csv` | Stores one baseline observation per request. |
-| `tests/test_simulation.py` | Checks the cutoff, change schedule, clean control, and CSV. |
-| `requirements.txt` | Records the dependency status for this milestone. |
+- `src/` contains the original provider, router and client. The baseline compares the answers in `results/baseline.csv`.
+- `experiments/audit.py` compares three inspection schedules, Ed25519 verification and the combined method. See `results/trials.csv` for each run and `results/summary.csv` for the totals. A blank delay means there was no correct alert. The `accepted` column counts unflagged changes, not actions taken. `us` is client loop time per response in microseconds.
+- `experiments/followup.py` uses labeled positions, two session lengths, three budgets and three patterns. It writes totals to `results/followup.csv`. The separate check in `results/formatting.csv` compares the original and compact JSON.
+- `experiments/analyze.py` checks the saved results and writes `results/analysis.txt`. The tests also compare the second round's scoring to the first round.
 
-Later milestones will add fixed, randomized, and adaptive monitoring,
-Ed25519 verification, and a combined defense. Those experiments will compare
-detection rate, modified-response acceptance, detection delay, and overhead.
+The sample checks rely on a known reference answer. The signature checks require a trusted key and run on every answer. A failed signature does not tell you who changed the answer. No packets were captured and no tools were executed from a response.
